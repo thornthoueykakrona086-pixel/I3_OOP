@@ -1,48 +1,48 @@
 
-class Course:
-    def __init__(self, course_name, course_code):
-        self.__course_name = course_name
-        self.__course_code = course_code
-        self.__students = []
-
-    def add_student(self, name):
-        if not name:
-            raise ValueError("Student name cannot be empty")
-
-        if name in self.__students:
-            print(name, "is already registered")
-        else:
-            self.__students.append(name)
-
-    def remove_student(self, name):
-        if name in self.__students:
-            self.__students.remove(name)
-        else:
-            print(name, "was not found")
-
-    def display_students(self):
-        print("Course :", self.__course_name)
-        print("Course Code :", self.__course_code)
-        print("\nRegistered Students :")
-
-        for i, student in enumerate(self.__students, start=1):
-            print(f"{i}. {student}")
-
-    def student_count(self):
-        return len(self.__students)
+import math
 
 
-course = Course("Advanced Programming", "APDS-06")
+# Parent class
+class Shape:
+    def area(self):
+        return 0
 
-course.add_student("Visal")
-course.add_student("Dara")
-course.add_student("Sna")
-course.add_student("Lina")
-course.add_student("Vanna")
 
-# Test duplicate registration
-course.add_student("Visal")
+# Child class 1
+class Rectangle(Shape):
+    def __init__(self, length, width):
+        self.length = length
+        self.width = width
 
-course.display_students()
+    def area(self):
+        return self.length * self.width
 
-print("\nTotal Students :", course.student_count())
+
+# Child class 2
+class Circle(Shape):
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):
+        return math.pi * self.radius ** 2
+
+
+# Child class 3
+class Triangle(Shape):
+    def __init__(self, base, height):
+        self.base = base
+        self.height = height
+
+    def area(self):
+        return 0.5 * self.base * self.height
+
+
+# Create objects
+rectangle = Rectangle(10, 5)
+circle = Circle(5)
+triangle = Triangle(8, 6)
+
+# Display areas
+print("Rectangle Area :", rectangle.area())
+print("Circle Area :", round(circle.area(), 2))
+print("Triangle Area :", triangle.area())

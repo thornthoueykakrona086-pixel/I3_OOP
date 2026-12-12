@@ -1,61 +1,76 @@
 
-class MobilePhone:
-    def __init__(self, brand, model, battery):
-        self.__brand = brand
-        self.__model = model
+# Parent class
+class Account:
+    def __init__(self, owner, balance):
+        self.owner = owner
+        self.balance = balance
 
-        if battery < 0 or battery > 100:
-            raise ValueError("Battery must be between 0 and 100")
-
-        self.__battery = battery
-
-    # Getters
-    def get_brand(self):
-        return self.__brand
-
-    def get_model(self):
-        return self.__model
-
-    def get_battery(self):
-        return self.__battery
-
-    # Charge battery
-    def charge(self, amount):
+    def deposit(self, amount):
         if amount <= 0:
             raise ValueError("Amount must be positive")
 
-        if self.__battery + amount > 100:
-            raise ValueError("Battery cannot exceed 100%")
+        self.balance += amount
 
-        self.__battery += amount
-
-    # Use battery
-    def use_battery(self, amount):
+    def withdraw(self, amount):
         if amount <= 0:
             raise ValueError("Amount must be positive")
 
-        if amount > self.__battery:
-            raise ValueError("Not enough battery")
+        if amount > self.balance:
+            raise ValueError("Insufficient balance")
 
-        self.__battery -= amount
-
-    def __str__(self):
-        return (
-            f"Brand : {self.__brand}\n"
-            f"Model : {self.__model}\n"
-            f"Battery : {self.__battery}%"
-        )
+        self.balance -= amount
 
 
-phone = MobilePhone("Samsung", "Galaxy S24", 80)
+# Child class 1
+class SavingsAccount(Account):
+    def __init__(self, owner, balance, interest_rate):
+        super().__init__(owner, balance)
+        self.interest_rate = interest_rate
 
-print(phone)
+    def calculate_interest(self):
+        return self.balance * self.interest_rate / 100
 
-phone.charge(10)
+    def display_info(self):
+        print("Savings Account")
+        print("Owner :", self.owner)
+        print("Balance :", self.balance)
+        print("Interest Rate :", str(self.interest_rate) + "%")
+        print("Interest :", self.calculate_interest())
 
-print("\nCharging : 10%")
-print("New Battery :", phone.get_battery(), "%")
 
-# Test battery usage
-phone.use_battery(20)
-print("After using battery:", phone.get_battery(), "%")
+# Child class 2
+class CurrentAccount(Account):
+    def __init__(self, owner, balance, overdraft_limit):
+        super().__init__(owner, balance)
+        self.overdraft_limit = overdraft_limit
+
+    # Override withdraw()
+    def withdraw(self, amount):
+        if amount <= 0:
+            raise ValueError("Amount must be positive")
+
+        if amount > self.balance + self.overdraft_limit:
+            raise ValueError("Overdraft limit exceeded")
+
+        self.balance -= amount
+
+    def display_info(self):
+        print("Current Account")
+        print("Owner :", self.owner)
+        print("Balance :", self.balance)
+        print("Overdraft Limit :", self.overdraft_limit)
+
+
+# Create objects
+savings = SavingsAccount("Visal", 2000, 5)
+current = CurrentAccount("Dara", 2000, 500)
+
+savings.display_info()
+
+print()
+
+current.display_info()
+
+# Test deposit and withdrawal
+savings.deposit(500)
+current.withdraw(2200)

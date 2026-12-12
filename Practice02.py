@@ -1,59 +1,49 @@
 
-class Product:
-    def __init__(self, name, price, quantity):
-        if price < 0 or quantity < 0:
-            raise ValueError("Price and quantity cannot be negative")
+# Parent class
+class Device:
+    def __init__(self, brand, price):
+        self.brand = brand
+        self.price = price
 
-        self.__name = name
-        self.__price = price
-        self.__quantity = quantity
-
-    def get_name(self):
-        return self.__name
-
-    def get_price(self):
-        return self.__price
-
-    def get_quantity(self):
-        return self.__quantity
-
-    def add_stock(self, quantity):
-        if quantity <= 0:
-            raise ValueError("Quantity must be positive")
-
-        self.__quantity += quantity
-
-    def remove_stock(self, quantity):
-        if quantity <= 0:
-            raise ValueError("Quantity must be positive")
-
-        if quantity > self.__quantity:
-            raise ValueError("Not enough stock")
-
-        self.__quantity -= quantity
-
-    def total_value(self):
-        return self.__price * self.__quantity
-
-    def display_info(self):
-        print("Product :", self.__name)
-        print("Price :", self.__price)
-        print("Quantity :", self.__quantity)
-        print("Total Inventory Value :", self.total_value())
+    def device_info(self):
+        print("Brand :", self.brand)
+        print("Price :", self.price)
 
 
-# Create products
-p1 = Product("Laptop", 800, 5)
-p2 = Product("Mouse", 20, 10)
-p3 = Product("Keyboard", 50, 8)
+# Child class
+class Computer(Device):
+    def __init__(self, brand, price, processor, ram):
+        super().__init__(brand, price)
+        self.processor = processor
+        self.ram = ram
 
-p1.display_info()
+    def device_info(self):
+        super().device_info()
+        print("Processor :", self.processor)
+        print("RAM :", self.ram)
 
-# Test stock operations
-p1.add_stock(2)
-print("\nAfter adding stock:")
-p1.display_info()
 
-p1.remove_stock(2)
-print("\nAfter removing stock:")
-p1.display_info()
+# Grandchild class
+class Laptop(Computer):
+    def __init__(self, brand, price, processor, ram,
+                 battery, weight):
+        super().__init__(brand, price, processor, ram)
+        self.battery = battery
+        self.weight = weight
+
+    def device_info(self):
+        super().device_info()
+        print("Battery :", self.battery)
+        print("Weight :", self.weight)
+
+
+laptop = Laptop(
+    "Dell",
+    1200,
+    "Intel Core i7",
+    "16 GB",
+    "8 Hours",
+    "2 KG"
+)
+
+laptop.device_info()
